@@ -810,7 +810,11 @@ header.nav{border-bottom:0;box-shadow:inset 0 -4px 0 var(--rojo)}
           </div>
           <div class="check">
             <input type="checkbox" id="acepto" name="acepto">
-            <label for="acepto">He leído la <a href="#privacidad">política de privacidad</a> y acepto que guardéis estos datos para crear mi carnet y enviarme Rayo de Barrio. <span id="e-acepto" class="error"></span></label>
+            <label for="acepto">He leído la <a href="#privacidad">política de privacidad</a> y acepto que guardéis estos datos para crear mi carnet. <span id="e-acepto" class="error"></span></label>
+          </div>
+          <div class="check">
+            <input type="checkbox" id="boletin" name="boletin">
+            <label for="boletin">Quiero recibir cada mes las Historias de barrio y los avisos de entradas por email (opcional).</label>
           </div>
           <button class="btn" type="submit" id="enviar">Quiero mi carnet</button>
           <ul class="garantias"><li>Gratis</li><li>Sin ser socio</li><li>Un email al mes</li></ul>
@@ -887,7 +891,7 @@ header.nav{border-bottom:0;box-shadow:inset 0 -4px 0 var(--rojo)}
       <h3>Para qué</h3>
       <p>Para generar tu carnet de Rayo de Barrio y, si lo aceptas, enviarte un email al mes con las Historias de barrio y avisos del programa.</p>
       <h3>Base legal y conservación</h3>
-      <p>Tu consentimiento, que das al marcar la casilla del formulario. Guardamos los datos mientras el proyecto esté activo o hasta que pidas que los borremos.</p>
+      <p>Tu consentimiento: la primera casilla del formulario para crear el carnet y la segunda, opcional, para recibir los emails mensuales. Guardamos los datos mientras el proyecto esté activo o hasta que pidas que los borremos.</p>
       <h3>Con quién se comparten</h3>
       <p>Con nadie. No se venden ni se ceden a terceros, tampoco al club.</p>
       <h3>Tus derechos</h3>
@@ -1037,7 +1041,7 @@ header.nav{border-bottom:0;box-shadow:inset 0 -4px 0 var(--rojo)}
     if(!validar()) return;
     var b=barrioActual(), num=numero(), email=$("email").value.trim().toLowerCase();
     var btn=$("enviar"); btn.disabled=true; btn.textContent="Creando tu carnet…";
-    var reg={nombre:state.nombre, email:email, barrio:b, otroBarrio:state.otro, fueraDeVallecas:b!=="Vallecas", numero:num, fecha:new Date().toISOString(), origen:"landing-generador"};
+    var reg={nombre:state.nombre, email:email, barrio:b, otroBarrio:state.otro, fueraDeVallecas:b!=="Vallecas", numero:num, boletin:$("boletin").checked, fecha:new Date().toISOString(), origen:"landing-generador"};
     Promise.race([guardar(reg), new Promise(function(r){setTimeout(function(){r(false)},6000)})]).then(function(ok){
       var copia=$("cVivo3d").cloneNode(true); copia.id=""; copia.classList.remove("girado"); copia.querySelectorAll(".carnet").forEach(function(c){c.classList.remove("sello","err")});
       var inp=copia.querySelector("input"), lab=copia.querySelector("label");
