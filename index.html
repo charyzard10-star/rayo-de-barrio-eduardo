@@ -418,7 +418,7 @@ footer .marca{font-size:34px}
 /* historias de barrio */
 .historias-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:18px}
 .historias-head h3{font-size:clamp(36px,4vw,48px)}
-.historias-head span{font-size:15px;color:#E7E5E4}
+.historias-head span{font-size:15px;color:#E7E5E4;max-width:46ch}
 .historia{margin-bottom:24px}
 .historia + .voces-head,.historia.inversa{margin-bottom:56px}
 .historia.inversa .foto{order:2}
@@ -510,6 +510,11 @@ header.nav{border-bottom:0;box-shadow:inset 0 -4px 0 var(--rojo)}
 .nav-lema{margin:0;font-family:var(--display);font-size:24px;text-transform:uppercase;letter-spacing:.03em;color:var(--texto-suave);text-align:center;flex:1}
 .nav-lema b{font-weight:400;color:var(--rojo)}
 @media (max-width:860px){.nav .in{flex-wrap:wrap;row-gap:4px}.nav-lema{order:3;flex-basis:100%;font-size:17px;padding-bottom:2px}}
+
+/* el lado oculto del carnet no recibe toques (Safari) */
+.carnet-3d .dorso{pointer-events:none}
+.carnet-3d.girado .dorso{pointer-events:auto;cursor:pointer}
+.carnet-3d.girado .cara{pointer-events:none}
 </style></head><body>
 
 
@@ -632,7 +637,7 @@ header.nav{border-bottom:0;box-shadow:inset 0 -4px 0 var(--rojo)}
           <svg class="ico" viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="8" width="36" height="28" fill="none" stroke="#fff" stroke-width="3"/><path d="M10 28l8-9 6 6 4-4 6 7" fill="none" stroke="#fff" stroke-width="3"/></svg>
           <div class="tag">Cada mes</div>
           <h3>Historias de tu barrio</h3>
-          <p>Una pieza al mes sobre un barrio obrero de Madrid contada por su gente: la dueña del bar de siempre, el entrenador de los chavales, la asociación vecinal. Y puedes proponer la siguiente.</p>
+          <p>Cada mes, en tu email, en texto y en audio: un barrio obrero de Madrid contado por su gente. La dueña del bar de siempre, el entrenador de los chavales, la asociación vecinal. Y puedes proponer la siguiente.</p>
         </article>
         <article class="bcard">
           <svg class="ico" viewBox="0 0 44 44" aria-hidden="true"><path d="M6 36V20l16-10 16 10v16" fill="none" stroke="#E3361D" stroke-width="3"/><rect x="17" y="24" width="10" height="12" fill="#E3361D"/></svg>
@@ -665,12 +670,12 @@ header.nav{border-bottom:0;box-shadow:inset 0 -4px 0 var(--rojo)}
       <div class="stats">
         <div class="stat"><b>1924</b><span>Año de fundación, en Vallecas. Seguimos en el mismo sitio.</span></div>
         <div class="stat"><b>21</b><span>Distritos de Madrid con carnet propio, de Puente de Vallecas a Barajas.</span></div>
-        <div class="stat"><b>10.422</b><span>Menciones del Rayo en redes en 30 días (Brand24, dato del brandbook).</span></div>
+        <div class="stat"><b>10.422</b><span>Menciones del Rayo en redes en 30 días.</span></div>
       </div>
 
       <div class="historias-head">
         <h3>Historias de barrio</h3>
-        <span>Una al mes, contada por su gente</span>
+        <span>Con tu carnet recibes una al mes, en texto y en audio. Aquí tienes dos de muestra.</span>
       </div>
       <div class="hist-carrusel">
         <div class="hist-pista" id="histPista" tabindex="0" aria-label="Historias de barrio. Usa las flechas para pasar de una a otra">
@@ -684,7 +689,7 @@ header.nav{border-bottom:0;box-shadow:inset 0 -4px 0 var(--rojo)}
           <div class="audio" data-total="65">
             <button type="button" class="play" aria-label="Escuchar la historia"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4l13 8-13 8z"/><g class="i-pause"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></g></svg></button>
             <div class="audio-info">
-              <span class="audio-tit">Escucha la historia · Historias de barrio</span>
+              <span class="audio-tit">Escucha un adelanto · Historias de barrio</span>
               <div class="barra" aria-hidden="true"><i class="progreso"></i></div>
               <span class="audio-t"><span class="t-act">0:00</span> / <span class="t-tot">0:00</span></span>
             </div>
@@ -701,7 +706,7 @@ header.nav{border-bottom:0;box-shadow:inset 0 -4px 0 var(--rojo)}
           <div class="audio" data-total="78">
             <button type="button" class="play" aria-label="Escuchar la historia"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4l13 8-13 8z"/><g class="i-pause"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></g></svg></button>
             <div class="audio-info">
-              <span class="audio-tit">Escucha la historia · Historias de barrio</span>
+              <span class="audio-tit">Escucha un adelanto · Historias de barrio</span>
               <div class="barra" aria-hidden="true"><i class="progreso"></i></div>
               <span class="audio-t"><span class="t-act">0:00</span> / <span class="t-tot">0:00</span></span>
             </div>
@@ -718,7 +723,7 @@ header.nav{border-bottom:0;box-shadow:inset 0 -4px 0 var(--rojo)}
       </div>
 
       <div class="voces-head">
-        <h3>Por qué se apuntarían</h3>
+        <h3>Rayistas como tú</h3>
         <span class="badge">Voces ilustrativas</span>
       </div>
       <div class="voces">
@@ -1082,6 +1087,7 @@ header.nav{border-bottom:0;box-shadow:inset 0 -4px 0 var(--rojo)}
   function girar(c){ c.classList.toggle("girado"); }
   document.addEventListener("click",function(e){
     var bt=e.target.closest(".girar"); if(bt && !bt.classList.contains("ico")){ e.preventDefault(); girar(bt.closest(".carnet-3d")); return; }
+    var d=e.target.closest(".carnet-3d.girado .dorso"); if(d){ girar(d.closest(".carnet-3d")); return; }
     var h=e.target.closest(".hero-3d"); if(h) girar(h);
   });
   $("carnetDemo").addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); girar(this); } });
