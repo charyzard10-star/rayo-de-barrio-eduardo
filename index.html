@@ -512,9 +512,11 @@ header.nav{border-bottom:0;box-shadow:inset 0 -4px 0 var(--rojo)}
 @media (max-width:860px){.nav .in{flex-wrap:wrap;row-gap:4px}.nav-lema{order:3;flex-basis:100%;font-size:17px;padding-bottom:2px}}
 
 /* el lado oculto del carnet no recibe toques (Safari) */
-.carnet-3d .dorso{pointer-events:none}
-.carnet-3d.girado .dorso{pointer-events:auto;cursor:pointer}
-.carnet-3d.girado .cara{pointer-events:none}
+.carnet-3d .cara,.carnet-3d .dorso{transition:visibility 0s linear .4s}
+.carnet-3d .dorso{visibility:hidden}
+.carnet-3d.girado .dorso{visibility:visible;cursor:pointer}
+.carnet-3d.girado .cara{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.carnet-3d .cara,.carnet-3d .dorso{transition:none}}
 </style></head><body>
 
 
@@ -719,18 +721,10 @@ header.nav{border-bottom:0;box-shadow:inset 0 -4px 0 var(--rojo)}
           <div class="hist-puntos" id="histPuntos"><button type="button" aria-label="Historia 1" aria-current="true"></button><button type="button" aria-label="Historia 2"></button></div>
           <button type="button" class="hist-btn" id="histNext" aria-label="Historia siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
-        <p class="hist-nota">Historias e imágenes recreadas para este prototipo.</p>
+        <p class="hist-nota">La historia de Rosa es una recreación para este prototipo.</p>
       </div>
 
-      <div class="voces-head">
-        <h3>Rayistas como tú</h3>
-        <span class="badge">Voces ilustrativas</span>
-      </div>
-      <div class="voces">
-        <figure class="voz"><blockquote>«Vivo en Villaverde desde hace veinte años. Ir a Vallecas sigue siendo volver a casa, y ahora mi barrio también cuenta.»</blockquote><figcaption><b>Aficionada de Villaverde</b></figcaption></figure>
-        <figure class="voz"><blockquote>«Soy del Atleti de cuna y del Rayo de corazón. El carnet de Usera me lo pido seguro.»</blockquote><figcaption><b>Simpatizante de Usera</b></figcaption></figure>
-        <figure class="voz"><blockquote>«Si Carabanchel no sale primero en la grada, me cambio de barrio. Es broma. O no.»</blockquote><figcaption><b>Peña de Carabanchel</b></figcaption></figure>
-      </div>
+
     </div>
   </section>
 
@@ -861,7 +855,7 @@ header.nav{border-bottom:0;box-shadow:inset 0 -4px 0 var(--rojo)}
       <h2>Aviso legal</h2>
       <p>Esta web presenta Rayo de Barrio, un programa digital de pertenencia por barrios. Es un proyecto académico desarrollado en el Máster en Marketing Digital de ESIC y no tiene relación oficial con el Rayo Vallecano de Madrid, S.A.D., ni con sus marcas.</p>
       <h3>Uso de la web</h3>
-      <p>El contenido tiene fines educativos y de demostración. Las imágenes, el escudo y los nombres que aparecen pertenecen a sus respectivos titulares y se usan solo para ilustrar el proyecto. Las Historias de barrio, las voces de aficionados y sus imágenes son recreaciones creadas para este prototipo.</p>
+      <p>El contenido tiene fines educativos y de demostración. Las imágenes, el escudo y los nombres que aparecen pertenecen a sus respectivos titulares y se usan solo para ilustrar el proyecto. La historia de Rosa es una recreación creada para este prototipo.</p>
       <h3>Responsabilidad</h3>
       <p>Los beneficios, cifras y funciones descritos forman parte de una propuesta y pueden no estar disponibles. Los enlaces a otras webs se ofrecen como referencia y no implican relación con sus responsables.</p>
     </article>
